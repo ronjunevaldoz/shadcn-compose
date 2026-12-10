@@ -75,6 +75,17 @@ object ShadcnTheme {
  */
 val LocalShadcnDarkTheme = compositionLocalOf<Boolean?> { null }
 
+/**
+ * Provides [ShadcnThemeData] to [content].
+ *
+ * Colours resolve in order: [baseColor] for [isDark], then [accent], then [colors].
+ * Typography is the [preset]'s scale, then [typography].
+ *
+ * @param colors adjusts the resolved palette, for brand colours shadcn has no accent for.
+ *   Tokens left alone keep their base and accent values. Set `primary`, `onPrimary` and
+ *   `borderFocus` together, as [ShadcnAccent] does. Vary the values by [isDark] in the lambda.
+ * @param typography adjusts the preset's type scale, e.g. `{ it.withFontFamily(brandFont) }`.
+ */
 @Composable
 fun ShadcnTheme(
     preset: ShadcnStylePreset = ShadcnStylePreset.Vega,
@@ -86,10 +97,12 @@ fun ShadcnTheme(
     // shadcn-ui/ui CSS -- see ShadcnStylePreset.kt's doc comment), but stays
     // independently overridable -- same pattern as `baseRadius`.
     ring: ShadcnRing = preset.ring,
+    colors: (ShadcnColors) -> ShadcnColors = { it },
+    typography: (ShadcnTypography) -> ShadcnTypography = { it },
     content: @Composable () -> Unit,
 ) {
     // Dynamically compile tokens and resolve accents ONLY when parameters change
-    val configuredThemeData =
+    val resolvedThemeData =
         remember(preset, baseColor, accent, isDark, baseRadius, ring) {
             // A. Extract the raw base color sheet depending on dark/light status
             val rawBaseColors = if (isDark) baseColor.dark else baseColor.light
@@ -112,11 +125,33 @@ fun ShadcnTheme(
             )
         }
 
+    // Overrides run after resolution, so they always see the final base and accent tokens.
+    val configuredThemeData =
+        remember(resolvedThemeData, colors, typography) {
+            resolvedThemeData.copy(
+                colors = colors(resolvedThemeData.colors),
+                typography = typography(resolvedThemeData.typography),
+            )
+        }
+
     CompositionLocalProvider(
         ShadcnTheme.LocalShadcnTheme provides configuredThemeData,
         content = content,
     )
 }
+
+/** The 0.2.13 signature, kept so code compiled against it still links. */
+@Deprecated("Kept for binary compatibility.", level = DeprecationLevel.HIDDEN)
+@Composable
+fun ShadcnTheme(
+    preset: ShadcnStylePreset = ShadcnStylePreset.Vega,
+    baseColor: ShadcnBaseColor = ShadcnBaseColor.Neutral,
+    accent: ShadcnAccent = ShadcnAccent.Base,
+    isDark: Boolean = isSystemInDarkTheme(),
+    baseRadius: ShadcnRadius = ShadcnRadius(6.dp),
+    ring: ShadcnRing = preset.ring,
+    content: @Composable () -> Unit,
+) = ShadcnTheme(preset, baseColor, accent, isDark, baseRadius, ring, { it }, { it }, content)
 
 val shadcnTheme: ShadcnThemeData
     @Composable get() = ShadcnTheme.LocalShadcnTheme.current
