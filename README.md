@@ -55,6 +55,20 @@ fun App() {
 }
 ```
 
+### 3. Brand colours and fonts
+
+`colors` and `typography` adjust the resolved theme, so tokens you don't touch keep their base colour, accent and preset values:
+
+```kotlin
+ShadcnTheme(
+    isDark = isDark,
+    colors = { it.copy(primary = Brand, onPrimary = Color.White, borderFocus = Brand) },
+    typography = { it.withFontFamily(brandFontFamily) },
+) {
+    // ...
+}
+```
+
 ---
 
 ## Claude Code / AI Agent Skills
