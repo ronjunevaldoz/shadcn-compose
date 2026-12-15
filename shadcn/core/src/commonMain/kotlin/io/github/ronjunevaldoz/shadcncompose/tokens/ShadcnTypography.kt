@@ -2,6 +2,7 @@ package io.github.ronjunevaldoz.shadcncompose.tokens
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
@@ -25,3 +26,19 @@ data class ShadcnTypography(
     val labelMedium: TextStyle =
         TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium, lineHeight = 16.sp, letterSpacing = 0.5.sp),
 )
+
+/** Every style in this scale with [family], sizes and weights unchanged. For a brand font in `ShadcnTheme(typography = ...)`. */
+fun ShadcnTypography.withFontFamily(family: FontFamily): ShadcnTypography =
+    copy(
+        displayLarge = displayLarge.copy(fontFamily = family),
+        displayMedium = displayMedium.copy(fontFamily = family),
+        titleLarge = titleLarge.copy(fontFamily = family),
+        titleMedium = titleMedium.copy(fontFamily = family),
+        titleSmall = titleSmall.copy(fontFamily = family),
+        bodyLarge = bodyLarge.copy(fontFamily = family),
+        bodyMedium = bodyMedium.copy(fontFamily = family),
+        bodySmall = bodySmall.copy(fontFamily = family),
+        labelLarge = labelLarge.copy(fontFamily = family),
+        labelSmall = labelSmall.copy(fontFamily = family),
+        labelMedium = labelMedium.copy(fontFamily = family),
+    )

@@ -253,21 +253,6 @@ enum class ShadcnStylePreset(
     val label: String get() = name
 }
 
-private fun ShadcnTypography.withFontFamily(family: FontFamily): ShadcnTypography =
-    ShadcnTypography(
-        displayLarge = displayLarge.copy(fontFamily = family),
-        displayMedium = displayMedium.copy(fontFamily = family),
-        titleLarge = titleLarge.copy(fontFamily = family),
-        titleMedium = titleMedium.copy(fontFamily = family),
-        titleSmall = titleSmall.copy(fontFamily = family),
-        bodyLarge = bodyLarge.copy(fontFamily = family),
-        bodyMedium = bodyMedium.copy(fontFamily = family),
-        bodySmall = bodySmall.copy(fontFamily = family),
-        labelLarge = labelLarge.copy(fontFamily = family),
-        labelSmall = labelSmall.copy(fontFamily = family),
-        labelMedium = labelMedium.copy(fontFamily = family),
-    )
-
 private fun ShadcnTypography.scaled(factor: Float): ShadcnTypography =
     ShadcnTypography(
         displayLarge = displayLarge.scaled(factor),
