@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
@@ -16,7 +17,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
-import io.github.ronjunevaldoz.shadcncompose.theme.shadcnTheme
 
 /** Always positions its content at the window's origin, letting it measure to full size. */
 private object FullWindowPositionProvider : PopupPositionProvider {
@@ -76,7 +76,7 @@ fun ShadcnModalOverlay(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .background(shadcnTheme.colors.onSurface.copy(alpha = 0.5f))
+                    .background(Color.Black.copy(alpha = 0.5f))
                     .then(
                         if (dismissOnClickOutside) {
                             Modifier.clickable(
